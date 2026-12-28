@@ -1,4 +1,20 @@
-<div class="col-lg-6 d-flex justify-content-center align-items-center">
+<!-- ======= About Section ======= -->
+    <section id="home" class="events spad" data-background="assets/img/about/bg-about.jpg">
+      <div class="container" data-aos="fade-up">
+        <div class="events-slider swiper-container" data-aos="fade-up" 
+        data-aos-delay="100">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="row event-item">
+                <div class="col-lg-6 pt-4 pt-lg-0 content d-flex flex-wrap align-items-center desc">
+                  <div>
+                    <h3 class="mb-4">Nosso restaurante.</h3>
+      			        <p>
+      			        O Cassiano é uma referência na culinária portuguesa. Aqui, você encontra todos os sabores e a tradição de uma das cozinhas mais saborosas do mundo, tudo elaborado com ingredientes selecionados. O ambiente agradável e a sofisticação do nosso serviço proporcionam uma experiência única.
+      			        </p>
+                  </div>
+                </div>
+                <div class="col-lg-6 d-flex justify-content-center align-items-center">
                   <div class="w-100">
                     <img src="assets/img/about/img_about.jpg" class="img-fluid" alt="">
                   </div>
