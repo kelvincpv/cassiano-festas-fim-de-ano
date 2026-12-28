@@ -1,0 +1,38 @@
+name: Pacote para desativar campanha
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'site/public_html/pages/index.php'
+      - 'site/public_html/.htaccess'
+      - '.github/workflows/desativar-campanha.yml'
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Verificar remocao do popup e bloqueio da LP
+        run: |
+          ! grep -q 'showPopupBlack' site/public_html/pages/index.php
+          ! grep -q 'festas-de-fim-de-ano-2026/' site/public_html/pages/index.php
+          grep -q 'RewriteRule \^festas-de-fim-de-ano-2026' site/public_html/.htaccess
+      - name: Criar pacote de atualizacao sem imagens
+        run: |
+          mkdir -p pacote/pages
+          cp site/public_html/pages/index.php pacote/pages/index.php
+          cp site/public_html/.htaccess pacote/.htaccess
+          cd pacote
+          zip -r ../cassiano-desativar-lp-popup.zip pages/index.php .htaccess
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cassiano-desativar-lp-popup
+          path: cassiano-desativar-lp-popup.zip
+          include-hidden-files: true
+          retention-days: 30
