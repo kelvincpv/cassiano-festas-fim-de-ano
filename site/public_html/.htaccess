@@ -4,6 +4,9 @@
 ##### LOCAWEB - NAO REMOVER #####
 
 RewriteEngine On
+
+# Campanha encerrada: responder 410 Gone sem apagar arquivos (reversivel)
+RewriteRule ^festas-de-fim-de-ano-2026(/.*)?$ - [G,L,NC]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php?page=$1
